@@ -14,10 +14,18 @@ const App = () => {
   const addNewName = (e) => {
     e.preventDefault()
 
-    const updatedNames = persons.concat({ name: newName })
-    setPersons(updatedNames)
+    if (newName.trim() === '') {
+      return
+    }
 
-    setNewName('')
+    if (persons.some((person) => person.name === newName)) {
+      alert(`${newName} is already added to phonebook`)
+    } else {
+      const updatedNames = persons.concat({ name: newName })
+      setPersons(updatedNames)
+
+      setNewName('')
+    }
   }
 
   return (
@@ -25,7 +33,13 @@ const App = () => {
       <h2>Phonebook</h2>
       <form onSubmit={addNewName}>
         <div>
-          name: <input value={newName} type="text" placeholder="Add name" onChange={handleNameChange} />
+          name:{' '}
+          <input
+            value={newName}
+            type="text"
+            placeholder="Add name"
+            onChange={handleNameChange}
+          />
         </div>
         <div>
           <button type="submit">add</button>
