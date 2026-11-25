@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+// -
 const App = () => {
   const [persons, setPersons] = useState([
     { name: 'Arto Hellas', number: '040-123456', id: 1 },
@@ -9,6 +10,11 @@ const App = () => {
   ])
   const [newName, setNewName] = useState('')
   const [newPhoneNumber, setNewPhoneNumber] = useState('')
+  const [search, newSearch] = useState('')
+  const filteredPerson = persons.filter((person) =>
+    person.name.toLowerCase().includes(search.toLowerCase())
+  )
+  // -
 
   // -
   // handler for submition for a new name.
@@ -18,10 +24,19 @@ const App = () => {
   }
   // -
 
+  // -
   // Handler for the phone numbers
   const handlePhoneChange = (e) => {
     console.log(e.target.value)
     setNewPhoneNumber(e.target.value)
+  }
+  // -
+
+  // -
+  // handle change for filter
+  const handleChangePerson = (e) => {
+    console.log(e.target.value)
+    newSearch(e.target.value)
   }
   // -
 
@@ -55,6 +70,7 @@ const App = () => {
     setPersons(persons.concat({ name: newName, number: newPhoneNumber }))
     setNewName('')
     setNewPhoneNumber('')
+    console.log('New person added')
   }
   // -
 
@@ -62,6 +78,18 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
+      <form>
+        <div>
+          filter shown with
+          <input
+            value={search}
+            type="text"
+            placeholder="find person."
+            onChange={handleChangePerson}
+          />
+        </div>
+      </form>
+      <h2>Add new person</h2>
       <form onSubmit={addPerson}>
         <div>
           name:{' '}
@@ -89,7 +117,7 @@ const App = () => {
       </form>
       <h2>Numbers</h2>
       <ul>
-        {persons.map((person) => (
+        {filteredPerson.map((person) => (
           <li key={person.name}>
             {person.name} {person.number}
           </li>
