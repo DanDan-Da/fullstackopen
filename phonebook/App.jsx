@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import Filter from './Filter'
+import PersonForm from './PersonForm'
+import Persons from './Persons'
 
 // -
 const App = () => {
@@ -78,53 +81,20 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
-      <form>
-        <div>
-          filter shown with
-          <input
-            value={search}
-            type="text"
-            placeholder="find person."
-            onChange={handleChangePerson}
-          />
-        </div>
-      </form>
+      <Filter search={search} handleChangePerson={handleChangePerson} />
       <h2>Add new person</h2>
-      <form onSubmit={addPerson}>
-        <div>
-          name:{' '}
-          <input
-            value={newName}
-            type="text"
-            placeholder="Add name"
-            onChange={handleNameChange}
-          />
-        </div>
-        <div>
-          phone number:{' '}
-          <input
-            value={newPhoneNumber}
-            type="tel"
-            placeholder="Add phone number"
-            onChange={handlePhoneChange}
-          />
-        </div>
-        <div>
-          <button style={{ backgroundColor: '#ADD8E6' }} type="submit">
-            add
-          </button>
-        </div>
-      </form>
+      <PersonForm
+        addPerson={addPerson}
+        newName={newName}
+        handleNameChange={handleNameChange}
+        newPhoneNumber={newPhoneNumber}
+        handlePhoneChange={handlePhoneChange}
+      />
       <h2>Numbers</h2>
-      <ul>
-        {filteredPerson.map((person) => (
-          <li key={person.name}>
-            {person.name} {person.number}
-          </li>
-        ))}
-      </ul>
+      <Persons persons={filteredPerson} />
     </div>
   )
 }
+// -
 
 export default App
