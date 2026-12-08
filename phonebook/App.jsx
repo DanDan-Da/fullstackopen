@@ -55,12 +55,6 @@ const App = () => {
       return
     }
 
-    // Checks if the list contains the name which is going to be added
-    if (persons.some((person) => person.name === newName)) {
-      alert(`${newName} is already added to phonebook`)
-      return
-    }
-
     if (persons.some((person) => person.number === newPhoneNumber)) {
       alert(`${newPhoneNumber} already exists!`)
       return
@@ -69,6 +63,29 @@ const App = () => {
     // Allows digits, an optional leading +, and spaces or hyphens between digits.
     if (!/^\+?\d+(?:[ -]\d+)*$/.test(newPhoneNumber)) {
       alert('Enter a valid phone number')
+      return
+    }
+
+    // If the name is already listed, offer to replace the old number.
+    const existingPerson = persons.find((person) => person.name === newName)
+    if (existingPerson) {
+      const message = `${newName} is already added to phonebook, replace the old number with a new one?`
+      if (!window.confirm(message)) {
+        return
+      }
+
+      const changedPerson = { ...existingPerson, number: newPhoneNumber }
+      personsService
+        .update(existingPerson.id, changedPerson)
+        .then((updatedPerson) => {
+          setPersons(
+            persons.map((person) =>
+              person.id === updatedPerson.id ? updatedPerson : person
+            )
+          )
+          setNewName('')
+          setNewPhoneNumber('')
+        })
       return
     }
 
