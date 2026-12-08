@@ -22,7 +22,6 @@ const App = () => {
   // -
   // handler for submition for a new name.
   const handleNameChange = (e) => {
-    console.log(e.target.value)
     setNewName(e.target.value)
   }
   // -
@@ -30,7 +29,6 @@ const App = () => {
   // -
   // Handler for the phone numbers
   const handlePhoneChange = (e) => {
-    console.log(e.target.value)
     setNewPhoneNumber(e.target.value)
   }
   // -
@@ -38,7 +36,6 @@ const App = () => {
   // -
   // handle change for filter
   const handleChangePerson = (e) => {
-    console.log(e.target.value)
     newSearch(e.target.value)
   }
   // -
@@ -73,7 +70,6 @@ const App = () => {
     setPersons(persons.concat({ name: newName, number: newPhoneNumber }))
     setNewName('')
     setNewPhoneNumber('')
-    console.log('New person added')
   }
   // -
 
