@@ -75,9 +75,13 @@ const App = () => {
       return
     }
 
-    setPersons(persons.concat({ name: newName, number: newPhoneNumber }))
-    setNewName('')
-    setNewPhoneNumber('')
+    // Save to the server first, then show the saved person (which now has an id).
+    const newPerson = { name: newName, number: newPhoneNumber }
+    axios.post(personsUrl, newPerson).then((response) => {
+      setPersons(persons.concat(response.data))
+      setNewName('')
+      setNewPhoneNumber('')
+    })
   }
   // -
 
