@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Filter from './Filter'
 import PersonForm from './PersonForm'
 import Persons from './Persons'
+import Notification from './components/Notification'
 import personsService from './services/persons.js'
 
 // -
@@ -10,6 +11,8 @@ const App = () => {
   const [newName, setNewName] = useState('')
   const [newPhoneNumber, setNewPhoneNumber] = useState('')
   const [search, newSearch] = useState('')
+  const [message, setMessage] = useState(null)
+  const [messageType, setMessageType] = useState('success')
   const filteredPerson = persons.filter((person) =>
     person.name.toLowerCase().includes(search.toLowerCase())
   )
@@ -22,6 +25,17 @@ const App = () => {
       setPersons(personList)
     })
   }, [])
+  // -
+
+  // -
+  // Show a message and clear it after 5 seconds.
+  const showMessage = (text, type) => {
+    setMessage(text)
+    setMessageType(type)
+    setTimeout(() => {
+      setMessage(null)
+    }, 5000)
+  }
   // -
 
   // -
@@ -69,8 +83,8 @@ const App = () => {
     // If the name is already listed, offer to replace the old number.
     const existingPerson = persons.find((person) => person.name === newName)
     if (existingPerson) {
-      const message = `${newName} is already added to phonebook, replace the old number with a new one?`
-      if (!window.confirm(message)) {
+      const question = `${newName} is already added to phonebook, replace the old number with a new one?`
+      if (!window.confirm(question)) {
         return
       }
 
@@ -83,8 +97,18 @@ const App = () => {
               person.id === updatedPerson.id ? updatedPerson : person
             )
           )
+          showMessage(`Changed the number of ${updatedPerson.name}`, 'success')
           setNewName('')
           setNewPhoneNumber('')
+        })
+        .catch(() => {
+          showMessage(
+            `Information of ${existingPerson.name} has already been removed from server`,
+            'error'
+          )
+          setPersons(
+            persons.filter((person) => person.id !== existingPerson.id)
+          )
         })
       return
     }
@@ -108,6 +132,7 @@ const App = () => {
     const newPerson = { name: newName, number: newPhoneNumber }
     personsService.create(newPerson).then((addedPerson) => {
       setPersons(persons.concat(addedPerson))
+      showMessage(`Added ${addedPerson.name}`, 'success')
       setNewName('')
       setNewPhoneNumber('')
     })
@@ -132,6 +157,7 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
+      <Notification message={message} type={messageType} />
       <Filter search={search} handleChangePerson={handleChangePerson} />
       <h2>Add new person</h2>
       <PersonForm
