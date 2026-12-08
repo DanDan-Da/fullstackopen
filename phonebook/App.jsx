@@ -1,10 +1,8 @@
-import axios from 'axios'
 import { useEffect, useState } from 'react'
 import Filter from './Filter'
 import PersonForm from './PersonForm'
 import Persons from './Persons'
-
-const personsUrl = 'http://localhost:3001/persons'
+import personsService from './services/persons.js'
 
 // -
 const App = () => {
@@ -20,9 +18,8 @@ const App = () => {
   // -
   // Fetch the initial list from the server once, after the first render.
   useEffect(() => {
-    axios.get(personsUrl).then((response) => {
-      console.log(response)
-      setPersons(response.data)
+    personsService.getAll().then((personList) => {
+      setPersons(personList)
     })
   }, [])
   // -
@@ -76,11 +73,40 @@ const App = () => {
     }
 
     // Save to the server first, then show the saved person (which now has an id).
+    // First, .create(newPerson) is called.
+    // It sends the newPerson object to the server using axios.post().
+    // The server saves the person and returns the newly created person,
+    // including its ID.
+
+    // response.data extracts the newly created person from the Axios response.
+    // The create method returns this data.
+
+    // Then .then() receives the returned person as a parameter called addedPerson.
+    // With the arrow function, we add addedPerson to the existing persons useState list
+    // using .concat().
+
+    // Finally, setPersons updates the persons list with the new list,
+    // which contains all the previous persons and the newly added person.
+    //-
     const newPerson = { name: newName, number: newPhoneNumber }
-    axios.post(personsUrl, newPerson).then((response) => {
-      setPersons(persons.concat(response.data))
+    personsService.create(newPerson).then((addedPerson) => {
+      setPersons(persons.concat(addedPerson))
       setNewName('')
       setNewPhoneNumber('')
+    })
+    //-
+  }
+  // -
+
+  // -
+  // Delete a person after the user confirms, then remove them from the list.
+  const deletePerson = (id, name) => {
+    if (!window.confirm(`Delete ${name}?`)) {
+      return
+    }
+
+    personsService.deletePerson(id).then(() => {
+      setPersons(persons.filter((person) => person.id !== id))
     })
   }
   // -
@@ -99,7 +125,7 @@ const App = () => {
         handlePhoneChange={handlePhoneChange}
       />
       <h2>Numbers</h2>
-      <Persons persons={filteredPerson} />
+      <Persons persons={filteredPerson} deletePerson={deletePerson} />
     </div>
   )
 }
