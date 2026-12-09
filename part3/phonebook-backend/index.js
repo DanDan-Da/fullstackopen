@@ -1,4 +1,5 @@
 const express = require('express')
+const cors = require('cors')
 const app = express()
 const morgan = require('morgan')
 
@@ -28,6 +29,7 @@ let persons = [
 // -
 
 app.use(express.json())
+app.use(cors())
 
 // Custom Morgan token
 //-
@@ -130,9 +132,10 @@ app.get('/info', (request, response) => {
 })
 // -
 
-// Listening to the port 3001.
+// Listening to the port 3001 and for render.
 // -
-const PORT = 3001
+const PORT = process.env.PORT || 3001
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`)
 })
