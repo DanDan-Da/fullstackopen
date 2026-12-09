@@ -1,16 +1,43 @@
-# React + Vite
+# Full Stack Open
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My solutions to the exercises of the [Full Stack Open](https://fullstackopen.com/en/) course.
 
-Currently, two official plugins are available:
+## Online application
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The phonebook backend (Part 3) is deployed on Render:
 
-## React Compiler
+- App: https://fullstackopen-9u69.onrender.com/api/persons
+- Info page: https://fullstackopen-9u69.onrender.com/info
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+It runs on the free plan, so the first request after a period of inactivity can take up to a minute.
 
-## Expanding the ESLint configuration
+## Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Folder                     | Contents                                             |
+| -------------------------- | ---------------------------------------------------- |
+| `part1/unicafe/`           | Part 1: Unicafe feedback app (React)                 |
+| `part2/courseinfo/`        | Part 2: Course information (React)                   |
+| `part2/phonebook/`         | Part 2: Phonebook frontend (React)                   |
+| `part3/phonebook-backend/` | Part 3: Phonebook backend (Node.js, Express, morgan) |
+
+## Running locally
+
+The React apps share one `package.json` at the repository root:
+
+```bash
+npm install
+npm run dev
+```
+
+Then open an app by its path, for example `http://localhost:5173/part2/phonebook/`.
+
+The backend has its own `package.json`:
+
+```bash
+cd part3/phonebook-backend
+npm install
+npm run dev    # restarts on changes
+npm start      # plain start
+```
+
+It listens on port 3001, or on the port given in the `PORT` environment variable.
