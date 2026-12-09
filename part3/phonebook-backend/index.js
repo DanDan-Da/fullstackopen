@@ -49,15 +49,36 @@ app.post('/api/persons', (req, res) => {
   const addPerson = req.body
   console.log(addPerson)
 
-  // Creating the person
+  // Check if name is missing
+  if (!addPerson.name) {
+    return res.status(400).json({
+      error: 'name missing',
+    })
+  }
+
+  // Check if number is missing
+  if (!addPerson.number) {
+    return res.status(400).json({
+      error: 'number missing',
+    })
+  }
+
+  // Check if name already exists
+  if (persons.find((person) => person.name === addPerson.name)) {
+    return res.status(400).json({
+      error: 'name must be unique',
+    })
+  }
+
+  // Create new person
   const person = {
     id: generateId(),
     name: addPerson.name,
     number: addPerson.number,
   }
+
   persons = persons.concat(person)
 
-  // Res
   res.json(person)
 })
 
