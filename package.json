@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "server": "json-server --port 3001 part2/phonebook/db.json"
+    "server": "json-server --port 3001 part2/phonebook/db.json",
+    "build:phonebook": "vite build --config vite.phonebook.config.js"
   },
   "dependencies": {
     "axios": "^1.22.0",
