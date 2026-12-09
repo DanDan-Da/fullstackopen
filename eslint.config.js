@@ -19,5 +19,13 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  {
+    // Part 3 backend: plain Node (CommonJS), not browser code.
+    files: ['part3/**/*.js'],
+    languageOptions: {
+      sourceType: 'commonjs',
+      globals: globals.node,
+    },
+  },
   prettier,
 ])
