@@ -26,6 +26,8 @@ let persons = [
 ]
 // -
 
+app.use(express.json())
+
 // Display the data
 // -
 app.get('/api/persons', (request, response) => {
@@ -33,6 +35,31 @@ app.get('/api/persons', (request, response) => {
   console.log('success')
 })
 // -
+
+// Generating the id
+//-
+const generateId = () => {
+  return String(Math.floor(Math.random() * 1000000))
+}
+//-
+
+// Adding a person
+// -
+app.post('/api/persons', (req, res) => {
+  const addPerson = req.body
+  console.log(addPerson)
+
+  // Creating the person
+  const person = {
+    id: generateId(),
+    name: addPerson.name,
+    number: addPerson.number,
+  }
+  persons = persons.concat(person)
+
+  // Res
+  res.json(person)
+})
 
 // Deleting a person
 // -
