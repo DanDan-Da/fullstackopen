@@ -1,5 +1,6 @@
 const express = require('express')
 const app = express()
+const morgan = require('morgan')
 
 // -
 let persons = [
@@ -27,6 +28,7 @@ let persons = [
 // -
 
 app.use(express.json())
+app.use(morgan('tiny'))
 
 // Display the data
 // -
@@ -49,28 +51,28 @@ app.post('/api/persons', (req, res) => {
   const addPerson = req.body
   console.log(addPerson)
 
-  // Check if name is missing
+  // Check if name is missing.
   if (!addPerson.name) {
     return res.status(400).json({
       error: 'name missing',
     })
   }
 
-  // Check if number is missing
+  // Check if number is .
   if (!addPerson.number) {
     return res.status(400).json({
       error: 'number missing',
     })
   }
 
-  // Check if name already exists
+  // Check if name already exists.
   if (persons.find((person) => person.name === addPerson.name)) {
     return res.status(400).json({
       error: 'name must be unique',
     })
   }
 
-  // Create new person
+  // Create new person.
   const person = {
     id: generateId(),
     name: addPerson.name,
