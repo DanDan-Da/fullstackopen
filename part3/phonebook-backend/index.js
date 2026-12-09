@@ -34,6 +34,16 @@ app.get('/api/persons', (request, response) => {
 })
 // -
 
+// Info page: how many entries there are and when the request was received.
+// -
+app.get('/info', (request, response) => {
+  const receivedAt = new Date()
+  response.send(
+    `<p>Phonebook has info for ${persons.length} people</p><p>${receivedAt}</p>`
+  )
+})
+// -
+
 // Listening to the port 3001.
 // -
 const PORT = 3001
