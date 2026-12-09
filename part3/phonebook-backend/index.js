@@ -1,76 +1,76 @@
-const express = require("express");
-const app = express();
+const express = require('express')
+const app = express()
 
 // -
 let persons = [
   {
-    id: "1",
-    name: "Arto Hellas",
-    number: "040-123456",
+    id: '1',
+    name: 'Arto Hellas',
+    number: '040-123456',
   },
   {
-    id: "2",
-    name: "Ada Lovelace",
-    number: "39-44-5323523",
+    id: '2',
+    name: 'Ada Lovelace',
+    number: '39-44-5323523',
   },
   {
-    id: "3",
-    name: "Dan Abramov",
-    number: "12-43-234345",
+    id: '3',
+    name: 'Dan Abramov',
+    number: '12-43-234345',
   },
   {
-    id: "4",
-    name: "Mary Poppendieck",
-    number: "39-23-6423122",
+    id: '4',
+    name: 'Mary Poppendieck',
+    number: '39-23-6423122',
   },
-];
+]
 // -
 
 // Display the data
 // -
-app.get("/api/persons", (request, response) => {
-  response.json(persons);
-  console.log("success");
-});
+app.get('/api/persons', (request, response) => {
+  response.json(persons)
+  console.log('success')
+})
 // -
 
 // Deleting a person
 // -
-app.delete("/api/persons/:id", (req, res) => {
-  const id = req.params.id;
-  persons = persons.filter((person) => person.id !== id);
+app.delete('/api/persons/:id', (req, res) => {
+  const id = req.params.id
+  persons = persons.filter((person) => person.id !== id)
 
-  res.status(204).end();
-});
+  res.status(204).end()
+})
 
 // Fetching a single person
 // -
-app.get("/api/persons/:id", (request, response) => {
-  const id = request.params.id;
-  const person = persons.find((person) => person.id === id);
+app.get('/api/persons/:id', (request, response) => {
+  const id = request.params.id
+  const person = persons.find((person) => person.id === id)
 
   if (person) {
-    response.json(person);
+    response.json(person)
   } else {
-    response.status(404).end();
+    response.status(404).end()
   }
-});
+})
 // -
 
 // Info page: how many entries there are and when the request was received.
 // -
-app.get("/info", (request, response) => {
-  const receivedAt = new Date();
+app.get('/info', (request, response) => {
+  const receivedAt = new Date()
   response.send(
-    `<p>Phonebook has info for ${persons.length} people</p><p>${receivedAt}</p>`,
-  );
-});
+    `<p>Phonebook has info for ${persons.length} people</p><p>${receivedAt}</p>`
+  )
+})
 // -
 
 // Listening to the port 3001.
 // -
-const PORT = 3001;
+const PORT = 3001
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+  console.log(`Server running on port ${PORT}`)
+})
 // -
