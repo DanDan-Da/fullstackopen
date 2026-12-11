@@ -92,11 +92,11 @@ app.post('/api/persons', (req, res) => {
 
 // Deleting a person
 // -
-app.delete('/api/persons/:id', (req, res) => {
-  const id = req.params.id
-  persons = persons.filter((person) => person.id !== id)
-
-  res.status(204).end()
+app.delete('/api/persons/:id', (req, res, next) => {
+  Person.findByIdAndDelete(req.params.id).then(() => {
+    res.status(204).end()
+  })
+    .catch((error) => next(error))
 })
 
 // Fetching a single person
