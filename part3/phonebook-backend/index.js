@@ -123,6 +123,24 @@ app.get('/info', (request, response) => {
 })
 // -
 
+// Error handler. It has four parameters, which is how Express knows it handles errors. Recognises it.
+// It must come after all the routes or it wont work. 
+// -
+const errorHandler = (error, request, response, next) => {
+  console.error(error.message)
+
+  // The id in the URL is not a valid MongoDB id.
+  if (error.name === 'CastError') {
+    return response.status(400).send({ error: 'malformatted id' })
+  }
+
+  // Anything else goes to Express's default error handler.
+  next(error)
+}
+
+app.use(errorHandler)
+// -
+
 // Listening to the port 3001 and for render.
 // -
 const PORT = process.env.PORT || 3001
