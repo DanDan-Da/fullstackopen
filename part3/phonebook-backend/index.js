@@ -2,6 +2,7 @@ const express = require('express')
 const cors = require('cors')
 const app = express()
 const morgan = require('morgan')
+const Person = require('./models/person')
 
 // -
 let persons = [
@@ -49,8 +50,10 @@ app.use(morgan(':method :url :status :response-time ms :body'))
 // Display the data
 // -
 app.get('/api/persons', (request, response) => {
-  response.json(persons)
-  console.log('success')
+  // {} matches everyone in the database.
+  return Person.find({}).then((people) => {
+    response.json(people)
+  })
 })
 // -
 
