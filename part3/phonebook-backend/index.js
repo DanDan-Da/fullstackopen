@@ -57,13 +57,6 @@ app.get('/api/persons', (request, response) => {
 })
 // -
 
-// Generating the id
-//-
-const generateId = () => {
-  return String(Math.floor(Math.random() * 1000000))
-}
-//-
-
 // Adding a person
 // -
 app.post('/api/persons', (req, res) => {
@@ -84,23 +77,17 @@ app.post('/api/persons', (req, res) => {
     })
   }
 
-  // Check if name already exists.
-  if (persons.find((person) => person.name === addPerson.name)) {
-    return res.status(400).json({
-      error: 'name must be unique',
-    })
-  }
-
   // Create new person.
-  const person = {
-    id: generateId(),
+  const person = new Person({
     name: addPerson.name,
     number: addPerson.number,
-  }
+  })
 
-  persons = persons.concat(person)
-
-  res.json(person)
+  // Save to the database, then send the saved person back.
+  return person.save().then((savedPerson) => {
+    res.json(savedPerson)
+    console.log('Person has been added')
+  })
 })
 
 // Deleting a person
