@@ -99,6 +99,31 @@ app.delete('/api/persons/:id', (req, res, next) => {
     .catch((error) => next(error))
 })
 
+// Updating a person's number
+// -
+app.put('/api/persons/:id', (request, response, next) => {
+  const body = request.body
+
+  const person = {
+    name: body.name,
+    number: body.number,
+  }
+
+  // returnDocument: 'after' gives back the updated person, not the old one.
+  Person.findByIdAndUpdate(request.params.id, person, {
+    returnDocument: 'after',
+  })
+    .then((updatedPerson) => {
+      if (updatedPerson) {
+        response.json(updatedPerson)
+      } else {
+        response.status(404).end()
+      }
+    })
+    .catch((error) => next(error))
+})
+// -
+
 // Fetching a single person
 // -
 app.get('/api/persons/:id', (request, response) => {
