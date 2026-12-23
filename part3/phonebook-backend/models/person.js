@@ -20,8 +20,13 @@ mongoose
 
 // -
 // The schema is the shape of one person.
+// Mongoose checks these rules before saving. If one fails, it gives a ValidationError.
 const personSchema = new mongoose.Schema({
-  name: String,
+  name: {
+    type: String,
+    minLength: 3,
+    required: true,
+  },
   number: String,
 })
 

@@ -130,12 +130,22 @@ const App = () => {
     // which contains all the previous persons and the newly added person.
     //-
     const newPerson = { name: newName, number: newPhoneNumber }
-    personsService.create(newPerson).then((addedPerson) => {
-      setPersons(persons.concat(addedPerson))
-      showMessage(`Added ${addedPerson.name}`, 'success')
-      setNewName('')
-      setNewPhoneNumber('')
-    })
+    personsService
+      .create(newPerson)
+      .then((addedPerson) => {
+        setPersons(persons.concat(addedPerson))
+        showMessage(`Added ${addedPerson.name}`, 'success')
+        setNewName('')
+        setNewPhoneNumber('')
+      })
+      .catch((error) => {
+        // The server's error message is in error.response.data.error.
+        // There is no response at all if the server is down.
+        showMessage(
+          error.response?.data?.error ?? 'Could not add the person',
+          'error'
+        )
+      })
     //-
   }
   // -

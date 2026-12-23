@@ -34,7 +34,7 @@ app.get('/api/persons', (request, response) => {
 
 // Adding a person
 // -
-app.post('/api/persons', (req, res) => {
+app.post('/api/persons', (req, res, next) => {
   const addPerson = req.body
   console.log(addPerson)
 
@@ -59,10 +59,14 @@ app.post('/api/persons', (req, res) => {
   })
 
   // Save to the database, then send the saved person back.
-  return person.save().then((savedPerson) => {
-    res.json(savedPerson)
-    console.log('Person has been added')
-  })
+  // If the validation fails, next(error) sends the error to the error handler.
+  return person
+    .save()
+    .then((savedPerson) => {
+      res.json(savedPerson)
+      console.log('Person has been added')
+    })
+    .catch((error) => next(error))
 })
 
 // Deleting a person
@@ -139,6 +143,11 @@ const errorHandler = (error, request, response, next) => {
   // The id in the URL is not a valid MongoDB id.
   if (error.name === 'CastError') {
     return response.status(400).send({ error: 'malformatted id' })
+  }
+
+  // The name or number breaks a rule in the schema.
+  if (error.name === 'ValidationError') {
+    return response.status(400).json({ error: error.message })
   }
 
   // Anything else goes to Express's default error handler.
