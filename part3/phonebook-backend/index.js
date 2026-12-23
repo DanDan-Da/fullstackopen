@@ -89,8 +89,10 @@ app.put('/api/persons/:id', (request, response, next) => {
   }
 
   // returnDocument: 'after' gives back the updated person, not the old one.
+  // runValidators: true is needed because updates skip the schema rules by default.
   Person.findByIdAndUpdate(request.params.id, person, {
     returnDocument: 'after',
+    runValidators: true,
   })
     .then((updatedPerson) => {
       if (updatedPerson) {

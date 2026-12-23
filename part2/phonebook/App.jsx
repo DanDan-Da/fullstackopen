@@ -101,7 +101,13 @@ const App = () => {
           setNewName('')
           setNewPhoneNumber('')
         })
-        .catch(() => {
+        .catch((error) => {
+          // 400 means the new number was not valid, so the person still exists.
+          if (error.response?.status === 400) {
+            showMessage(error.response.data.error, 'error')
+            return
+          }
+
           showMessage(
             `Information of ${existingPerson.name} has already been removed from server`,
             'error'

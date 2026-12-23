@@ -27,7 +27,18 @@ const personSchema = new mongoose.Schema({
     minLength: 3,
     required: true,
   },
-  number: String,
+  number: {
+    type: String,
+    minLength: 8,
+    required: true,
+    // Custom validation: 2 or 3 digits, one hyphen, then only digits.
+    // 09-1234556 is ok, 1-22334455 and 10-22-334455 are not.
+    validate: {
+      validator: (value) => /^\d{2,3}-\d+$/.test(value),
+      message: (props) =>
+        `${props.value} is not a valid phone number, use the form 09-1234556 or 040-22334455`,
+    },
+  },
 })
 
 // Change how a person looks when sent as JSON:
