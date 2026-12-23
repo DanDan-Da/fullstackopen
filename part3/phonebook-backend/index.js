@@ -137,7 +137,7 @@ app.get('/info', (request, response, next) => {
 // -
 
 // Error handler. It has four parameters, which is how Express knows it handles errors. Recognises it.
-// It must come after all the routes or it wont work. 
+// It must come after all the routes or it wont work.
 // -
 const errorHandler = (error, request, response, next) => {
   console.error(error.message)
